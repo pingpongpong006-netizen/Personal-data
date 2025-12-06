@@ -1,0 +1,25 @@
+# Core Dependencies
+flask>=2.3.0
+
+# Production Server (Step 1)
+gunicorn>=21.2.0
+
+# Prometheus Metrics (optional but recommended)
+prometheus-flask-exporter>=0.22.0
+
+# System Monitoring (Step 3)
+psutil>=5.9.0
+
+# API Mocking for Tests
+responses>=0.23.0
+
+# RAG (Retrieval-Augmented Generation) - Optional Enhancement
+langchain>=0.1.0
+langchain-core>=0.1.0
+langchain-community>=0.0.30
+langchain-text-splitters>=0.3.0
+chromadb>=0.4.0
+sentence-transformers>=2.2.0
+faiss-cpu>=1.7.0
+pypdf>=3.17.0
+

@@ -1,0 +1,80 @@
+# ============================================================
+# 🛡️ CYBER AI - .gitignore
+# ============================================================
+
+# Python bytecode
+__pycache__/
+*.py[cod]
+*$py.class
+*.pyo
+
+# Virtual environments
+.venv/
+venv/
+env/
+ENV/
+
+# IDE/Editor
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# Secrets and API Keys - NEVER COMMIT THESE
+config/api_keys.json
+.env
+.env.local
+.env.*.local
+secrets.json
+*.key
+*.pem
+scripts/.health_state
+
+# Logs
+logs/
+*.log
+*.log.*
+
+# Backups
+backups/
+
+# FAISS index (can be rebuilt)
+# Uncomment if you want to exclude large index files
+# data/faiss_index/
+
+# OS files
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# Temp files
+temp/
+tmp/
+*.tmp
+*.bak
+*.swp
+
+# Build/dist
+dist/
+build/
+*.egg-info/
+
+# Test coverage
+.coverage
+htmlcov/
+.pytest_cache/
+
+# Jupyter
+.ipynb_checkpoints/
+
+# Database files
+*.db
+*.sqlite
+*.sqlite3
+
+# Docker volumes (local development)
+prometheus-data/
+grafana-storage/
+redis-data/
+

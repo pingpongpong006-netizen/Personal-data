@@ -1,0 +1,39 @@
+# Development Docker Compose - Simplified for quick testing
+# Use: docker compose -f docker-compose.dev.yml up
+
+version: '3.8'
+
+services:
+  # Main Cybersecurity AI application
+  app:
+    build: 
+      context: .
+      dockerfile: Dockerfile
+    container_name: cyberai-dev
+    restart: unless-stopped
+    ports:
+      - "8000:8000"
+    environment:
+      - FLASK_ENV=development
+      - PYTHONUNBUFFERED=1
+      - FLASK_DEBUG=1
+    volumes:
+      # Mount source code for hot reload (development only)
+      - ./core:/app/core
+      - ./api:/app/api
+      - ./rag:/app/rag
+      - ./tests:/app/tests
+      - ./logs:/app/logs
+    command: >
+      sh -c "
+        echo '🚀 Starting Cybersecurity AI in development mode...' &&
+        python build_rag.py &&
+        echo '✅ RAG index built' &&
+        gunicorn --bind 0.0.0.0:8000 --workers 2 --reload --access-logfile - --error-logfile - api.app:app
+      "
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:8000/health"]
+      interval: 10s
+      timeout: 5s
+      retries: 3
+      start_period: 15s

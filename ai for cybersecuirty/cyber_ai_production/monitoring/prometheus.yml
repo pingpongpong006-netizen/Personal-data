@@ -1,0 +1,52 @@
+# ============================================================
+# 🛡️ CYBER AI - Prometheus Configuration
+# ============================================================
+# Metrics collection and alerting configuration
+# ============================================================
+
+global:
+  scrape_interval: 15s
+  evaluation_interval: 15s
+  external_labels:
+    monitor: 'cyberai-monitor'
+
+# Alerting configuration (optional - add alertmanager if needed)
+# alerting:
+#   alertmanagers:
+#     - static_configs:
+#         - targets: ['alertmanager:9093']
+
+# Rule files for alerts
+# rule_files:
+#   - /etc/prometheus/alerts/*.yml
+
+# Scrape configurations
+scrape_configs:
+  # --------------------------------------------------------
+  # Prometheus self-monitoring
+  # --------------------------------------------------------
+  - job_name: 'prometheus'
+    static_configs:
+      - targets: ['localhost:9090']
+    metrics_path: /metrics
+
+  # --------------------------------------------------------
+  # Cyber AI Application Metrics
+  # --------------------------------------------------------
+  - job_name: 'cyberai'
+    static_configs:
+      - targets: ['cyberai:5000']
+    metrics_path: /metrics
+    scrape_interval: 10s
+    scrape_timeout: 5s
+    # Optional: Add bearer token for authenticated metrics
+    # bearer_token: 'your_metrics_token'
+
+  # --------------------------------------------------------
+  # Cyber AI Health Check
+  # --------------------------------------------------------
+  - job_name: 'cyberai-health'
+    static_configs:
+      - targets: ['cyberai:5000']
+    metrics_path: /health
+    scrape_interval: 30s

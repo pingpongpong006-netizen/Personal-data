@@ -1,0 +1,53 @@
+# Systemd service file for Cybersecurity AI (Gunicorn)
+# Place in /etc/systemd/system/cyberai.service
+
+[Unit]
+Description=Cybersecurity AI Production Service
+After=network.target
+
+[Service]
+Type=notify
+User=cyberai
+Group=cyberai
+WorkingDirectory=/opt/cyberai/cyber_ai_production
+
+# Environment
+Environment="PATH=/opt/cyberai/.venv/bin"
+Environment="FLASK_ENV=production"
+Environment="PYTHONUNBUFFERED=1"
+
+# Gunicorn command
+ExecStart=/opt/cyberai/.venv/bin/gunicorn \
+    --bind 127.0.0.1:8000 \
+    --workers 4 \
+    --worker-class sync \
+    --timeout 120 \
+    --max-requests 1000 \
+    --max-requests-jitter 50 \
+    --access-logfile /var/log/cyberai/access.log \
+    --error-logfile /var/log/cyberai/error.log \
+    --log-level info \
+    --pid /run/cyberai/gunicorn.pid \
+    api.app:app
+
+# Restart policy
+Restart=always
+RestartSec=10
+
+# Security
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectSystem=strict
+ProtectHome=true
+ReadWritePaths=/opt/cyberai/cyber_ai_production/logs /opt/cyberai/cyber_ai_production/rag/metrics
+
+# Resource limits
+LimitNOFILE=65535
+LimitNPROC=4096
+
+# Systemd integration
+RuntimeDirectory=cyberai
+RuntimeDirectoryMode=0755
+
+[Install]
+WantedBy=multi-user.target
